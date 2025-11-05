@@ -1,0 +1,13 @@
+# Basic usage - censor all text
+ruby txt_cen.rb input.jpg output.jpg
+
+# Censor specific text
+ruby txt_cen.rb input.jpg output.jpg --text "password"
+ruby txt_cen.rb input.jpg output.jpg --text "secret" --method blur
+
+# Censor using regex
+ruby txt_cen.rb input.jpg output.jpg --regex '\d+'  # Censor all numbers
+ruby txt_cen.rb input.jpg output.jpg --regex '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'  # Censor emails
+
+# Case sensitive
+ruby txt_cen.rb input.jpg output.jpg --text "Secret" --case-sensitive
